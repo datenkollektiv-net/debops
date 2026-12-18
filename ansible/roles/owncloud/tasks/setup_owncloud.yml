@@ -162,7 +162,7 @@
     minute: '{{ owncloud__cron_minute }}'
     user: '{{ owncloud__app_user }}'
     job: 'test -x /usr/bin/php && test -e {{ (owncloud__deploy_path + "/cron.php") | quote }}
-          && /usr/bin/php -f {{ (owncloud__deploy_path + "/cron.php") | quote }}'
+          && /usr/bin/timeout 3600 /usr/bin/php -f {{ (owncloud__deploy_path + "/cron.php") | quote }}'
     cron_file: 'owncloud'
   when: owncloud__variant == "nextcloud"
 
@@ -172,7 +172,7 @@
     minute: '{{ owncloud__cron_minute }}'
     user: '{{ owncloud__app_user }}'
     job: 'test -x /usr/bin/php && test -e {{ (owncloud__deploy_path + "/occ") | quote }}
-          && /usr/bin/php {{ (owncloud__deploy_path + "/occ") | quote }} system:cron'
+          && /usr/bin/timeout 3600 /usr/bin/php {{ (owncloud__deploy_path + "/occ") | quote }} system:cron'
     cron_file: 'owncloud'
   when: owncloud__variant == "owncloud"
 
